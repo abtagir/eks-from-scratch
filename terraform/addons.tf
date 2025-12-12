@@ -8,7 +8,11 @@ resource "aws_eks_addon" "vpc_cni" {
   addon_name                   = "vpc-cni"
   resolve_conflicts_on_create  = "OVERWRITE"
   resolve_conflicts_on_update  = "OVERWRITE"
-
+  timeouts {
+  create = "10m"
+  update = "10m"
+  delete = "10m"
+  }
   # (Optional IRSA) Uncomment after you add iam_irsa.tf below:
   # service_account_role_arn     = aws_iam_role.cni_irsa.arn
 }
@@ -19,6 +23,11 @@ resource "aws_eks_addon" "kube_proxy" {
   resolve_conflicts_on_create  = "OVERWRITE"
   resolve_conflicts_on_update  = "OVERWRITE"
   depends_on                   = [aws_eks_node_group.spot_nodes]
+  timeouts {
+  create = "10m"
+  update = "10m"
+  delete = "10m"
+  }
 }
 
 resource "aws_eks_addon" "coredns" {
@@ -28,4 +37,9 @@ resource "aws_eks_addon" "coredns" {
   resolve_conflicts_on_create  = "OVERWRITE"
   resolve_conflicts_on_update  = "OVERWRITE"
   depends_on                   = [aws_eks_node_group.spot_nodes]
+  timeouts {
+  create = "10m"
+  update = "10m"
+  delete = "10m"
+  }
 }

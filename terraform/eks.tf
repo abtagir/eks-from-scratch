@@ -41,7 +41,7 @@ resource "aws_eks_node_group" "spot_nodes" {
 
   launch_template {
     id      = aws_launch_template.node_lt.id
-    version = "$Latest"
+    version = aws_launch_template.node_lt.latest_version
   }
 
   depends_on = [

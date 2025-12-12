@@ -16,3 +16,6 @@ output "cluster_sg_you_created" {
 output "node_sg_you_created" {
   value = aws_security_group.eks_node_sg.id
 }
+output "primary_cluster_sg_id" {
+  value = aws_eks_cluster.this.vpc_config[0].cluster_security_group_id
+}
