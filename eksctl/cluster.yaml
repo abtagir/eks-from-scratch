@@ -1,0 +1,34 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: my-cluster
+  region: eu-central-1
+  version: "1.29"
+
+# Let eksctl create the VPC & tagged subnets. We'll use public subnets to avoid NAT costs for the lab.
+# (Private networking off on the node group -> public subnets & public IPs)
+vpc:
+  cidr: "10.10.0.0/16"
+
+iam:
+  withOIDC: true
+
+# Enable the EKS managed add-ons during cluster creation (eksctl now installs default add-ons as EKS add-ons)
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+
+managedNodeGroups:
+  - name: spot-nodes
+    instanceTypes: ["t3.small", "t3.small"]
+    spot: true
+    desiredCapacity: 2
+    minSize: 1
+    maxSize: 3
+    privateNetworking: false
+    labels:
+      role: workers
+    tags:
+      Name: eks-from-scratch-spot

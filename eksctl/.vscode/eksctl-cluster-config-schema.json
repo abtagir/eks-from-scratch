@@ -1,0 +1,7 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "eksctl ClusterConfig (placeholder)",
+  "description": "Placeholder schema — replace this file with the official eksctl ClusterConfig JSON schema matching your apiVersion (for example v1alpha5). Download from https://github.com/weaveworks/eksctl and save here to enable proper YAML validation.",
+  "type": "object",
+  "additionalProperties": true
+}
